@@ -2,9 +2,9 @@
 
 public static class Roles
 {
-    public const string User = "manager";
-    public const string Manager = "mechanic";
+    public const string Manager = "manager";
+    public const string Mechanic = "mechanic";
 
 
-    public static readonly string[] All = { User, Manager };
+    public static readonly string[] All = { Manager, Mechanic };
 }

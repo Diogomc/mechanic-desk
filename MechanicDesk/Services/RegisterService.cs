@@ -40,6 +40,7 @@ public class RegisterService : IRegisterService
 
         var user = registerDTO.ToUserRegister();
         user.UserName = registerDTO.UserName.ToLower();
+        user.Role = registerDTO.Role.ToLowerInvariant();
         user.PasswordHash = _passwordHasher.HashPassword(user, registerDTO.Password);
 
         _appDbContext.Set<User>().Add(user);
