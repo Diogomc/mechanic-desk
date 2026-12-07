@@ -9,7 +9,9 @@ using MechanicDesk.Services;
 using MechanicDesk.Services.Interfaces;
 using MechanicDesk.UnitOfWork;
 using MechanicDesk.Validators;
-using MechanicDesk.Validators.DTOValidators.ClientDTOValidator;
+using MechanicDesk.Validators.CarDTOValidators;
+using MechanicDesk.Validators.ClientDTOValidators;
+using MechanicDesk.Validators.WorkOrderDTOValidators;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -21,8 +23,15 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 
 builder.Services.AddFluentValidationAutoValidation();
-builder.Services.AddValidatorsFromAssemblyContaining<ClientValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<CreateClientDTOValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<UpdateClientDTOValidator>();
+
+builder.Services.AddValidatorsFromAssemblyContaining<CreateCarDTOValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<UpdateCarDTOValidator>();
+
+builder.Services.AddValidatorsFromAssemblyContaining<CreateWorkOrderDTOValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<UpdateWorkOrderDTOValidator>();
+
 builder.Services.AddValidatorsFromAssemblyContaining<RegisterValidator>();
 
 

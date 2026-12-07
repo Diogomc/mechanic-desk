@@ -29,4 +29,3 @@ public class UpdateWorkOrderDTOValidator : AbstractValidator<UpdateWorkOrderDTO>
             .GreaterThan(0).WithMessage("A valid Client Id is required.");
     }
 }
-}
