@@ -1,6 +1,8 @@
 ﻿using MechanicDesk.DataBase;
 using MechanicDesk.DTOs.LoginDTO;
 using MechanicDesk.DTOs.RegisterDTO;
+using MechanicDesk.DTOs.UserDTO;
+using MechanicDesk.Mappers.UserMappers;
 using MechanicDesk.Models;
 using MechanicDesk.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
@@ -31,7 +33,7 @@ public class AuthController : ControllerBase
         try
         {
             var user = _registerService.Register(registerDTO);
-            return CreatedAtAction(nameof(Register), new { id = user.Id }, user);
+            return CreatedAtAction(nameof(Register), new { id = user.Id }, user.ToUserDTO());
         }
         catch(InvalidOperationException)
         {
@@ -41,7 +43,6 @@ public class AuthController : ControllerBase
 
     [HttpPost("Login")]
     [ProducesResponseType(StatusCodes.Status200OK)]
-    [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public IActionResult Login(LoginDTO loginDTO)
     {
@@ -49,9 +50,6 @@ public class AuthController : ControllerBase
         {
             var token = _loginService.Login(loginDTO);
             return Ok(new { token });
-        } catch (KeyNotFoundException ex)
-        {
-            return NotFound(ex.Message);
         }
         catch (UnauthorizedAccessException)
         {
@@ -63,9 +61,9 @@ public class AuthController : ControllerBase
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
-    public ActionResult<IEnumerable<User>> GetAllUser()
+    public ActionResult<IEnumerable<GetUserDTO>> GetAllUser()
     {
-        return _registerService.GetAllUsers().ToList();
+        return Ok(_registerService.GetAllUsers().ToUserDTOList());
     }
 
 
@@ -75,7 +73,7 @@ public class AuthController : ControllerBase
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public IActionResult Delete(int id)
+    public ActionResult<GetUserDTO> Delete(int id)
     {
        
             var user = _context.Set<User>().FirstOrDefault(u => u.Id == id);
@@ -83,6 +81,6 @@ public class AuthController : ControllerBase
             _context.Set<User>().Remove(user);
             _context.SaveChanges();
 
-            return Ok(user);             
+            return Ok(user.ToUserDTO());             
     }
 }

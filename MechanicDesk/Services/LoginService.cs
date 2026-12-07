@@ -25,7 +25,7 @@ public class LoginService : ILoginService
     {
         var user = _appDbContext.Set<User>().FirstOrDefault(u => u.UserName == loginDTO.UserName);
 
-        if (user == null) throw new KeyNotFoundException("Incorrect username or password");
+        if (user == null) throw new UnauthorizedAccessException("Incorrect username or password");
 
         var result = _passwordHasher.VerifyHashedPassword(user, user.PasswordHash, loginDTO.Password);
 
