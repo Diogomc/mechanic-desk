@@ -1,4 +1,5 @@
 ﻿using MechanicDesk.DTOs.ClientDTO;
+using MechanicDesk.Models;
 using MechanicDesk.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -17,11 +18,13 @@ public class ClientController : ControllerBase
     }
 
     [HttpGet]
+    [Authorize(Roles = $"{Roles.Manager}, {Roles.Mechanic}")]
     public ActionResult<IEnumerable<GetClientDTO>> GetAllClients()
     {
         return Ok(_clientServices.GetAll());
     }
     [HttpGet("{id:int}")]
+    [Authorize(Roles = $"{Roles.Manager}, {Roles.Mechanic}")]
     public ActionResult<GetClientDTO> GetById(int id)
     {
         try {
@@ -34,6 +37,7 @@ public class ClientController : ControllerBase
         }
     }
     [HttpPost]
+    [Authorize(Roles = $"{Roles.Manager}, {Roles.Mechanic}")]
     public ActionResult<GetClientDTO> CreateClient(CreateClientDTO createClientDTO)
     {
         try {
@@ -48,6 +52,7 @@ public class ClientController : ControllerBase
     }
 
     [HttpPut("{id:int}")]
+    [Authorize(Roles = $"{Roles.Manager}, {Roles.Mechanic}")]
     public ActionResult<UpdateClientDTO> UpdateClient(int id, UpdateClientDTO updateClientDTO)
     {
         try
@@ -66,6 +71,7 @@ public class ClientController : ControllerBase
     }
 
     [HttpDelete("{id:int}")]
+    [Authorize(Roles.Manager)]
     public IActionResult DeleteClient(int id)
     {
         try { 

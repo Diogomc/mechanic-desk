@@ -1,5 +1,6 @@
 ﻿using MechanicDesk.DTOs.WorkOrderDTO;
 using MechanicDesk.Mappers.WorkOrderMappers;
+using MechanicDesk.Models;
 using MechanicDesk.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -16,12 +17,14 @@ public class WorkOrderController : ControllerBase
         _workOrderService = workOrderService;
     }
     [HttpGet]
+    [Authorize(Roles = $"{Roles.Manager}, {Roles.Mechanic}")]
     public ActionResult<IEnumerable<GetWorkOrderDTO>> GetAllWorkOrders()
     {
         return Ok(_workOrderService.GetAllWorkOrders());
     }
 
     [HttpGet("{id:int}", Name = "GetWorkOrderById")]
+    [Authorize(Roles = $"{Roles.Manager}, {Roles.Mechanic}, {Roles.Client}")]
     public ActionResult<GetWorkOrderDTO> GetById(int id)
     {
         try
@@ -36,6 +39,7 @@ public class WorkOrderController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Roles = $"{Roles.Manager}, {Roles.Mechanic}")]
     public ActionResult<GetWorkOrderDTO> CreateWorkOrder(CreateWorkOrderDTO createWorkOrderDTO)
     {
         try {
@@ -54,6 +58,7 @@ public class WorkOrderController : ControllerBase
     }
 
     [HttpPut("{id:int}")]
+    [Authorize(Roles = $"{Roles.Manager}, {Roles.Mechanic}")]
     public ActionResult<UpdateWorkOrderDTO> UpdateWorkOrder(int id, UpdateWorkOrderDTO updateWorkOrderDTO)
     {
         try
@@ -71,6 +76,7 @@ public class WorkOrderController : ControllerBase
         }
     }
     [HttpDelete("{id:int}")]
+    [Authorize(Roles = $"{Roles.Manager}, {Roles.Mechanic}")]
     public ActionResult DeleteWorkOrder(int id)
     {
         try

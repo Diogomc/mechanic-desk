@@ -25,6 +25,7 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("Register")]
+    [Authorize(Roles.Manager)]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
 
@@ -58,6 +59,7 @@ public class AuthController : ControllerBase
     }
 
     [HttpGet]
+    [Authorize(Roles.Manager)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
@@ -68,7 +70,7 @@ public class AuthController : ControllerBase
 
 
     [HttpDelete("{id:int}")]
-    [Authorize(Roles = "manager")]
+    [Authorize(Roles.Manager)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]

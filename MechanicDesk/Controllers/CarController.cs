@@ -1,6 +1,7 @@
 ﻿using MechanicDesk.DTOs.CarDTO;
 using MechanicDesk.Models;
 using MechanicDesk.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MechanicDesk.Controllers;
@@ -17,6 +18,7 @@ public class CarController : ControllerBase
     }
 
     [HttpGet]
+    [Authorize(Roles = $"{Roles.Manager}, {Roles.Mechanic}")]
     public ActionResult<IEnumerable<GetCarDTO>> GetAllCars()
     {
         return Ok(_carServices.GetAllCars());
@@ -36,6 +38,7 @@ public class CarController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Roles = $"{Roles.Manager}, {Roles.Mechanic}")]
     public ActionResult<GetCarDTO> CreateCar(CreateCarDTO createCarDTO)
     {
         try
@@ -50,6 +53,7 @@ public class CarController : ControllerBase
     }
 
     [HttpPut("{id:int}")]
+    [Authorize(Roles = $"{Roles.Manager}, {Roles.Mechanic}")]
     public ActionResult<UpdateCarDTO> UpdateCar(int id, UpdateCarDTO updateCarDTO)
     {
         try
@@ -67,6 +71,7 @@ public class CarController : ControllerBase
         }
     }
     [HttpDelete("{id:int}")]
+    [Authorize(Roles = $"{Roles.Manager}, {Roles.Mechanic}")]
     public ActionResult<Car> DeleteCar(int id)
     {
         var car = _carServices.Delete(id);

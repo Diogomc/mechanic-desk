@@ -10,7 +10,8 @@ public class RegisterValidator : AbstractValidator<RegisterDTO>
     {
         RuleFor(u => u.UserName)
             .NotEmpty().WithMessage("Username is required")
-            .MinimumLength(3).MaximumLength(20).WithMessage("The username must be between 3 and 20 characters long.");
+            .MinimumLength(3).WithMessage("the username can't be less than 3 characters")
+            .MaximumLength(20).WithMessage("The username can't be more than 20 characters");
 
         RuleFor(u => u.Password)
             .NotEmpty().WithMessage("The password is required")
