@@ -9,7 +9,6 @@ public static class UpdateCarDTOMappingExtensions
     {
         
         {
-            car.Id = updateCarDTO.Id;
             car.Model = updateCarDTO.Model;
             car.Year = updateCarDTO.Year;
             car.Brand = updateCarDTO.Brand;
@@ -21,7 +20,6 @@ public static class UpdateCarDTOMappingExtensions
     {
         return new UpdateCarDTO
         {
-            Id = car.Id,
             Model = car.Model,
             Year = car.Year,
             Brand = car.Brand,

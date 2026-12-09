@@ -19,7 +19,6 @@ public static class UpdateWorkOrderMappingExtensions
     {
         return new UpdateWorkOrderDTO
         {
-            Id = workOrder.Id,
             ProblemDescription = workOrder.ProblemDescription,
             InitialDate = workOrder.InitialDate,
             FinalDate = workOrder.FinalDate,

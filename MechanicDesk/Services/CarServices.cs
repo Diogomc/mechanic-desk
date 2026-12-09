@@ -29,22 +29,26 @@ public class CarServices : ICarServices
     {
         var created = createCarDTO.ToCreateCar();
 
+        var client = _unitOfWork.Clients.GetById(c => c.Id == createCarDTO.ClientId);
+        if (client is null) throw new KeyNotFoundException($"the client ID {createCarDTO.ClientId} is not found");
+
         _unitOfWork.Cars.Create(created);
         _unitOfWork.Commit();
 
         return created.ToCarDTO();
     }
-    public UpdateCarDTO UpdateCar(int id, UpdateCarDTO updateCarDTO)
+    public GetCarDTO UpdateCar(int id, UpdateCarDTO updateCarDTO)
     {
         var getCar = _unitOfWork.Cars.GetById(c => c.Id == id);
         if(getCar is null) throw new KeyNotFoundException($"Car by Id: {id} is not found");
 
-        updateCarDTO.ToUpdateCar(getCar);
+        var client = _unitOfWork.Clients.GetById(c => c.Id == updateCarDTO.ClientId);
+        if(client is null) throw new KeyNotFoundException($"Client by Id: {updateCarDTO.ClientId} is not found");
 
-        _unitOfWork.Cars.Update(getCar);
+        updateCarDTO.ToUpdateCar(getCar);
         _unitOfWork.Commit();
 
-        return getCar.ToUpdateCarDTO();
+        return _unitOfWork.Cars.GetCarFullInformationById(id)!.ToCarDTO();
     }
     public Car Delete(int id)
     {

@@ -15,7 +15,6 @@ public static class UpdateClientDTOMappingExtensions
     {
         return new UpdateClientDTO
         {
-            Id = client.Id,
             Name = client.Name,
             BirthDate = client.BirthDate,
             PhoneNumber = client.PhoneNumber,

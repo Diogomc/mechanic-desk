@@ -8,6 +8,6 @@ public interface ICarServices
     IEnumerable<GetCarDTO> GetAllCars();
     GetCarDTO GetCarByID(int id);
     GetCarDTO CreateCar(CreateCarDTO createCarDTO);
-    UpdateCarDTO UpdateCar(int id, UpdateCarDTO updateCarDTO);
+    GetCarDTO UpdateCar(int id, UpdateCarDTO updateCarDTO);
     Car Delete(int id);
 }
