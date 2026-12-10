@@ -74,9 +74,16 @@ public class CarController : ControllerBase
     [Authorize(Roles = $"{Roles.Manager}, {Roles.Mechanic}")]
     public ActionResult<Car> DeleteCar(int id)
     {
-        var car = _carServices.Delete(id);
+        try
+        {
+            var car = _carServices.Delete(id);
 
-        return Ok(car);
-    }
+            return Ok(car);
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(ex.Message);
+
+        }
    
 }

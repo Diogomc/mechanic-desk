@@ -10,6 +10,6 @@ public interface IClientServices
     IEnumerable<GetClientDTO> GetAll();
     GetClientDTO GetById(int id);
     GetClientDTO Create(CreateClientDTO createClientDTO);
-    UpdateClientDTO Update(int id, UpdateClientDTO updateClientDTO);
+    GetClientDTO Update(int id, UpdateClientDTO updateClientDTO);
     Client Delete(int id);
 }

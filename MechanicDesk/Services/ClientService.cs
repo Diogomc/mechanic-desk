@@ -46,7 +46,7 @@ public class ClientService : IClientServices
         return created.ToGetClientDTO();
         
     }
-    public UpdateClientDTO Update(int id, UpdateClientDTO updateClientDTO)
+    public GetClientDTO Update(int id, UpdateClientDTO updateClientDTO)
     {
         var getClient = _unitOfWork.Clients.GetById(c => c.Id == id);
         if (getClient is null) throw new KeyNotFoundException($"Client by id: {id} is not found");
@@ -56,7 +56,7 @@ public class ClientService : IClientServices
         _unitOfWork.Clients.Update(getClient);
         _unitOfWork.Commit();
 
-        return getClient.ToUpdateClientDTO();
+        return _unitOfWork.Clients.GetClientFullInformationById(id)!.ToGetClientDTO();
     }
     public Client Delete(int id)
     {

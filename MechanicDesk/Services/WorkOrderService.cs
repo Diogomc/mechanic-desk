@@ -48,17 +48,23 @@ public class WorkOrderService : IWorkOrderService
         return workOrder.ToWorkOrderDTO();
 
     }
-    public UpdateWorkOrderDTO UpdateWorkOrder(int id, UpdateWorkOrderDTO updateWorkOrderDTO)
+    public GetWorkOrderDTO UpdateWorkOrder(int id, UpdateWorkOrderDTO updateWorkOrderDTO)
     {
         var getWorkOrder = _unitOfWork.WorkOrders.GetById(wo => wo.Id == id);
         if(getWorkOrder is null) throw new KeyNotFoundException($"Work order by id: {id} is not found");
+
+        var client = _unitOfWork.Clients.GetById(c => c.Id == updateWorkOrderDTO.ClientId);
+        if(client is null) throw new KeyNotFoundException($"Client by id: {id} is not found");
+
+        var car = _unitOfWork.Cars.GetById(c => c.Id == updateWorkOrderDTO.CarId);
+        if (car is null) throw new KeyNotFoundException($"Car by id: {id} is not found");
 
         updateWorkOrderDTO.ToWorkOrder(getWorkOrder);
 
         _unitOfWork.WorkOrders.Update(getWorkOrder);
         _unitOfWork.Commit();
 
-        return getWorkOrder.ToUpdateWorkOrderDTO();
+        return _unitOfWork.WorkOrders.GetWorkOrderFullInformationById(id)!.ToWorkOrderDTO();
     }
 
     public WorkOrder Delete(int id)
