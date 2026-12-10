@@ -25,65 +25,33 @@ public class CarController : ControllerBase
     }
 
     [HttpGet("{id:int}", Name = "GetCarById")]
+    [Authorize(Roles = $"{Roles.Manager}, {Roles.Mechanic}, {Roles.Client}")]
     public ActionResult<GetCarDTO> GetCarById(int id)
     {
-        try
-        {
-            return Ok(_carServices.GetCarByID(id));
-        }
-        catch (KeyNotFoundException ex)
-        {
-            return NotFound(ex.Message);
-        }
+       return Ok(_carServices.GetCarByID(id)); 
     }
 
     [HttpPost]
     [Authorize(Roles = $"{Roles.Manager}, {Roles.Mechanic}")]
     public ActionResult<GetCarDTO> CreateCar(CreateCarDTO createCarDTO)
     {
-        try
-        {
-            var create = _carServices.CreateCar(createCarDTO);
-            return CreatedAtAction(nameof(GetCarById), new { id = create.Id }, create);
-        }
-        catch (Exception ex)
-        {
-            return BadRequest(ex.InnerException?.Message ?? ex.Message);
-        }
+       var create = _carServices.CreateCar(createCarDTO);
+       return CreatedAtAction(nameof(GetCarById), new { id = create.Id }, create); 
     }
 
     [HttpPut("{id:int}")]
     [Authorize(Roles = $"{Roles.Manager}, {Roles.Mechanic}")]
-    public ActionResult<UpdateCarDTO> UpdateCar(int id, UpdateCarDTO updateCarDTO)
-    {
-        try
-        {
-            var update = _carServices.UpdateCar(id, updateCarDTO);
-            return Ok(update);
-        }
-        catch (ArgumentException ae)
-        {
-            return BadRequest(ae.Message);
-        }
-        catch (KeyNotFoundException ex)
-        {
-            return NotFound(ex.Message);
-        }
+    public ActionResult<GetCarDTO> UpdateCar(int id, UpdateCarDTO updateCarDTO)
+    {      
+       var update = _carServices.UpdateCar(id, updateCarDTO);
+       return Ok(update);
     }
+
     [HttpDelete("{id:int}")]
     [Authorize(Roles = $"{Roles.Manager}, {Roles.Mechanic}")]
     public ActionResult<Car> DeleteCar(int id)
     {
-        try
-        {
-            var car = _carServices.Delete(id);
-
-            return Ok(car);
-        }
-        catch (KeyNotFoundException ex)
-        {
-            return NotFound(ex.Message);
-
-        }
-   
+        var car = _carServices.Delete(id);
+        return Ok(car);
+    }
 }

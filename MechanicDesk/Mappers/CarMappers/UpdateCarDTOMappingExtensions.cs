@@ -7,7 +7,6 @@ public static class UpdateCarDTOMappingExtensions
 {
     public static void ToUpdateCar(this UpdateCarDTO updateCarDTO, Car car)
     {
-        
         {
             car.Model = updateCarDTO.Model;
             car.Year = updateCarDTO.Year;

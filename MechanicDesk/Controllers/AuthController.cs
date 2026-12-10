@@ -25,41 +25,29 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("Register")]
-    [Authorize(Roles.Manager)]
+    [Authorize(Roles = Roles.Manager)]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
 
     public IActionResult Register(RegisterDTO registerDTO)
     {
-        try
-        {
+    
             var user = _registerService.Register(registerDTO);
-            return CreatedAtAction(nameof(Register), new { id = user.Id }, user.ToUserDTO());
-        }
-        catch(InvalidOperationException)
-        {
-            return BadRequest("Username already exists");
-        }
+           return CreatedAtAction(nameof(Register), new { id = user.Id }, user.ToUserDTO());   
     }
 
     [HttpPost("Login")]
+    [AllowAnonymous]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public IActionResult Login(LoginDTO loginDTO)
     {
-        try
-        {
             var token = _loginService.Login(loginDTO);
-            return Ok(new { token });
-        }
-        catch (UnauthorizedAccessException)
-        {
-            return Unauthorized("Incorrect username or password");
-        }
+            return Ok(new { token });  
     }
 
     [HttpGet]
-    [Authorize(Roles.Manager)]
+    [Authorize(Roles = Roles.Manager)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
@@ -70,7 +58,7 @@ public class AuthController : ControllerBase
 
 
     [HttpDelete("{id:int}")]
-    [Authorize(Roles.Manager)]
+    [Authorize(Roles = Roles.Manager)]
     [ProducesResponseType(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]

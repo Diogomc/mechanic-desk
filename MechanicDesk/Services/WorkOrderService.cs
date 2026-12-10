@@ -1,5 +1,6 @@
 ﻿using MechanicDesk.DTOs.WorkOrderDTO;
 using MechanicDesk.Mappers.WorkOrderMappers;
+using MechanicDesk.Models;
 using MechanicDesk.Models.WorkOrderAgg;
 using MechanicDesk.Services.Interfaces;
 using MechanicDesk.UnitOfWork;
@@ -39,6 +40,8 @@ public class WorkOrderService : IWorkOrderService
         var client = _unitOfWork.Clients.GetById(cl => cl.Id == createWorkOrderDTO.ClientId);
         if (client is null) throw new KeyNotFoundException($"Client with id {createWorkOrderDTO.ClientId} is not found");
 
+        if (car.ClientId != client.Id) throw new ArgumentException("The car does not belong to this client");
+
         workOrder.CarId = car.Id;
         workOrder.ClientId = client.Id;
 
@@ -54,10 +57,12 @@ public class WorkOrderService : IWorkOrderService
         if(getWorkOrder is null) throw new KeyNotFoundException($"Work order by id: {id} is not found");
 
         var client = _unitOfWork.Clients.GetById(c => c.Id == updateWorkOrderDTO.ClientId);
-        if(client is null) throw new KeyNotFoundException($"Client by id: {id} is not found");
+        if(client is null) throw new KeyNotFoundException($"Client by id: {updateWorkOrderDTO.ClientId} is not found");
 
         var car = _unitOfWork.Cars.GetById(c => c.Id == updateWorkOrderDTO.CarId);
-        if (car is null) throw new KeyNotFoundException($"Car by id: {id} is not found");
+        if (car is null) throw new KeyNotFoundException($"Car by id: {updateWorkOrderDTO.CarId} is not found");
+
+        if (car.ClientId != client.Id) throw new ArgumentException("The car does not belong to this client");
 
         updateWorkOrderDTO.ToWorkOrder(getWorkOrder);
 

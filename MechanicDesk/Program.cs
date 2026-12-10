@@ -1,6 +1,7 @@
 using FluentValidation;
 using FluentValidation.AspNetCore;
 using MechanicDesk.DataBase;
+using MechanicDesk.Exception;
 using MechanicDesk.Repository;
 using MechanicDesk.Repository.CarRepository;
 using MechanicDesk.Repository.ClientRepository;
@@ -94,8 +95,13 @@ builder.Services.AddAuthentication(opt =>
     };
 });
 
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<MechanicDeskExceptionHandler>();
+
 
 var app = builder.Build();
+
+app.UseExceptionHandler();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -103,6 +109,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
 
 app.UseHttpsRedirection();
 
