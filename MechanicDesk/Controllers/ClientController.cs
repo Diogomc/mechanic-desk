@@ -53,7 +53,7 @@ public class ClientController : ControllerBase
     }
 
     [HttpDelete("{id:int}")]
-    [Authorize(Roles.Manager)]
+    [Authorize(Roles = Roles.Manager)]
     public IActionResult DeleteClient(int id)
     {
             _clientServices.Delete(id);

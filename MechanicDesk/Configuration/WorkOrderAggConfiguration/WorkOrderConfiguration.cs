@@ -20,7 +20,7 @@ public class WorkOrderConfiguration : IEntityTypeConfiguration<WorkOrder>
             .HasColumnType("date");
 
         builder.Property(wo => wo.FinalDate)
-            .IsRequired()
+            .IsRequired(false)
             .HasColumnType("date");
 
         builder.Property(wo => wo.WorkerName)
@@ -45,7 +45,7 @@ public class WorkOrderConfiguration : IEntityTypeConfiguration<WorkOrder>
 
         builder.HasOne(wo => wo.Car)
             .WithMany(wo => wo.WorkOrders)
-            .OnDelete(DeleteBehavior.Cascade)
+            .OnDelete(DeleteBehavior.Restrict)
             .HasForeignKey(wo => wo.CarId);
     }
 }

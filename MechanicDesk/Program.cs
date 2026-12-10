@@ -1,7 +1,7 @@
 using FluentValidation;
 using FluentValidation.AspNetCore;
 using MechanicDesk.DataBase;
-using MechanicDesk.Exception;
+using MechanicDesk.ExceptionHandling;
 using MechanicDesk.Repository;
 using MechanicDesk.Repository.CarRepository;
 using MechanicDesk.Repository.ClientRepository;
@@ -24,15 +24,6 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 
 builder.Services.AddFluentValidationAutoValidation();
-builder.Services.AddValidatorsFromAssemblyContaining<CreateClientDTOValidator>();
-builder.Services.AddValidatorsFromAssemblyContaining<UpdateClientDTOValidator>();
-
-builder.Services.AddValidatorsFromAssemblyContaining<CreateCarDTOValidator>();
-builder.Services.AddValidatorsFromAssemblyContaining<UpdateCarDTOValidator>();
-
-builder.Services.AddValidatorsFromAssemblyContaining<CreateWorkOrderDTOValidator>();
-builder.Services.AddValidatorsFromAssemblyContaining<UpdateWorkOrderDTOValidator>();
-
 builder.Services.AddValidatorsFromAssemblyContaining<RegisterValidator>();
 
 
@@ -102,7 +93,7 @@ builder.Services.AddExceptionHandler<MechanicDeskExceptionHandler>();
 var app = builder.Build();
 
 app.UseExceptionHandler();
-
+app.UseStatusCodePages();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {

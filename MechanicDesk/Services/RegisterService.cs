@@ -1,5 +1,6 @@
 ﻿using MechanicDesk.DataBase;
 using MechanicDesk.DTOs.RegisterDTO;
+using MechanicDesk.ExceptionHandling;
 using MechanicDesk.Mappers.RegisterMappers;
 using MechanicDesk.Models;
 using MechanicDesk.Services.Interfaces;
@@ -36,7 +37,7 @@ public class RegisterService : IRegisterService
             .FirstOrDefault(u => u.UserName.ToLower() == registerDTO.UserName.ToLower());
 
         if (existingUser != null)
-            throw new InvalidOperationException("Username already existis");
+            throw new UsernameTakenException();
 
         var user = registerDTO.ToUserRegister();
         user.UserName = registerDTO.UserName.ToLower();
