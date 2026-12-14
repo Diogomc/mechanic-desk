@@ -25,7 +25,7 @@ public class CarController : ControllerBase
     }
 
     [HttpGet("{id:int}", Name = "GetCarById")]
-    [Authorize(Roles = $"{Roles.Manager}, {Roles.Mechanic}, {Roles.Client}")]
+    [Authorize(Roles = $"{Roles.Manager}, {Roles.Mechanic}")]
     public ActionResult<GetCarDTO> GetCarById(int id)
     {
        return Ok(_carServices.GetCarByID(id)); 

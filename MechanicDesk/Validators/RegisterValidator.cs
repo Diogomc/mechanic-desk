@@ -21,8 +21,8 @@ public class RegisterValidator : AbstractValidator<RegisterDTO>
 
         RuleFor(u => u.Role)
             .NotEmpty().WithMessage("The role is required")
-            .Must(r =>  r != null && Roles.All.Contains(r.ToLowerInvariant()))
-            .WithMessage($"Role must be one of: {string.Join(", ", Roles.All)}");
+            .Must(r =>  r != null && Roles.StaffOnly.Contains(r.ToLowerInvariant()))
+            .WithMessage($"Role must be one of: {string.Join(", ", Roles.StaffOnly)}");
         
 
     }

@@ -1,10 +1,12 @@
 ﻿using MechanicDesk.DataBase;
 using MechanicDesk.DTOs.ClientDTO;
+using MechanicDesk.ExceptionHandling;
 using MechanicDesk.Mappers.ClientMappers;
 using MechanicDesk.Models;
 using MechanicDesk.Services.Interfaces;
 using MechanicDesk.UnitOfWork;
 using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using System.Linq.Expressions;
 
@@ -13,10 +15,12 @@ namespace MechanicDesk.Services;
 public class ClientService : IClientServices
 {
     private readonly IUnitOfWork _unitOfWork;
+    private readonly AppDbContext _appDbContext;
 
-    public ClientService(IUnitOfWork unitOfWork)
+    public ClientService(IUnitOfWork unitOfWork, AppDbContext appDbContext)
     {
         _unitOfWork = unitOfWork;
+        _appDbContext = appDbContext;
     }
 
     public IEnumerable<GetClientDTO> GetAll()
@@ -38,12 +42,26 @@ public class ClientService : IClientServices
     }
     public GetClientDTO Create(CreateClientDTO createClientDTO)
     {
-        var created = createClientDTO.ToClient();
+        var client = createClientDTO.ToClient();
 
-        _unitOfWork.Clients.Create(created);
+        if (!string.IsNullOrWhiteSpace(created.Name))
+        {
+            var userName = createClientDTO.UserName.ToLower();
+
+            if (_appDbContext.Users.Any(u => u.UserName == userName))
+                throw new UsernameTakenException();
+
+            var user = new User { UserName = userName, Role = Roles.Client };
+
+            user.PasswordHash = new PasswordHasher<User>().HashPassword(user, createClientDTO.Password);
+
+            client.User = user;
+        }
+
+        _unitOfWork.Clients.Create(client);
         _unitOfWork.Commit();
 
-        return created.ToGetClientDTO();
+        return client.ToGetClientDTO();
         
     }
     public GetClientDTO Update(int id, UpdateClientDTO updateClientDTO)

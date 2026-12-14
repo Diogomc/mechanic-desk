@@ -24,7 +24,7 @@ public class WorkOrderController : ControllerBase
     }
 
     [HttpGet("{id:int}", Name = "GetWorkOrderById")]
-    [Authorize(Roles = $"{Roles.Manager}, {Roles.Mechanic}, {Roles.Client}")]
+    [Authorize(Roles = $"{Roles.Manager}, {Roles.Mechanic}")]
     public ActionResult<GetWorkOrderDTO> GetById(int id)
     {
             var workOrder = _workOrderService.GetById(id);

@@ -6,6 +6,5 @@ public static class Roles
     public const string Mechanic = "mechanic";
     public const string Client = "client";
 
-
-    public static readonly string[] All = { Manager, Mechanic, Client };
+    public static readonly string[] StaffOnly = { Manager, Mechanic};
 }

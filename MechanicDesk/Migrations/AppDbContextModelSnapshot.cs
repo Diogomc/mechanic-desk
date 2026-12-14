@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261210235244_FinalDateFix";
+    public override string LastMigrationId => "20261212200135_UserClientLink";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -97,6 +97,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
 
+                b.Property<int?>("ClientId")
+                    .HasColumnType("int");
+
                 b.Property<string>("PasswordHash")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
@@ -110,6 +113,10 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("nvarchar(max)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("ClientId")
+                    .IsUnique()
+                    .HasFilter("[ClientId] IS NOT NULL");
 
                 b.ToTable("Users");
             });
@@ -219,6 +226,15 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Client");
             });
 
+        modelBuilder.Entity("MechanicDesk.Models.User", b =>
+            {
+                b.HasOne("MechanicDesk.Models.Client", "Client")
+                    .WithOne("User")
+                    .HasForeignKey("MechanicDesk.Models.User", "ClientId");
+
+                b.Navigation("Client");
+            });
+
         modelBuilder.Entity("MechanicDesk.Models.WorkOrderAgg.WorkOrder", b =>
             {
                 b.HasOne("MechanicDesk.Models.Car", "Car")
@@ -268,6 +284,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("MechanicDesk.Models.Client", b =>
             {
                 b.Navigation("Cars");
+
+                b.Navigation("User");
 
                 b.Navigation("WorkOrders");
             });

@@ -18,5 +18,15 @@ public class CreateClientDTOValidator : AbstractValidator<CreateClientDTO>
         RuleFor(c => c.BirthDate)
             .Must(d => d.Date <= DateTime.Today.AddYears(-18))
             .WithMessage("The client must be at least 18 years old.");
+
+       RuleFor(c => c.UserName)
+            .NotEmpty().WithMessage("Username is required.")
+            .MinimumLength(3).WithMessage("The username must be at least 3 characters long.")
+            .MaximumLength(20).WithMessage("The username cannot exceed 20 characters.");
+
+       RuleFor(c => c.Password)
+            .NotEmpty().WithMessage("Password is required.")
+            .MinimumLength(8).WithMessage("The password must be at least 8 characters long.")
+            .MaximumLength(16).WithMessage("The password cannot exceed 16 characters.");
     }
 }
