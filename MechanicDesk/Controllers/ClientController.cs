@@ -1,4 +1,5 @@
-﻿using MechanicDesk.DTOs.ClientDTO;
+﻿using MechanicDesk.DTOs.CarDTO;
+using MechanicDesk.DTOs.ClientDTO;
 using MechanicDesk.Models;
 using MechanicDesk.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
@@ -35,6 +36,13 @@ public class ClientController : ControllerBase
         {
             return NotFound($"Client by id: {id} is not found");
         }
+    }
+    [HttpGet("myCars/{clientId:int}")]
+    public ActionResult<IEnumerable<GetCarDTO>> GetMyCars(int clientId)
+    {
+        var client = _clientServices.GetById(clientId);
+        return Ok(client.Cars);
+
     }
     [HttpPost]
     [Authorize(Roles = $"{Roles.Manager}, {Roles.Mechanic}")]

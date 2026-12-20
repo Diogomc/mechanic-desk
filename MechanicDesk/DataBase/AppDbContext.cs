@@ -21,6 +21,7 @@ namespace MechanicDesk.DataBase
             modelBuilder.ApplyConfiguration(new WorkOrderConfiguration());
             modelBuilder.ApplyConfiguration(new WorkOrderPartsConfiguration());
             modelBuilder.ApplyConfiguration(new WorkOrderServiceConfiguration());
+            modelBuilder.ApplyConfiguration(new UserConfiguration());
         }
 
         public DbSet<Client> Clients { get; set; }

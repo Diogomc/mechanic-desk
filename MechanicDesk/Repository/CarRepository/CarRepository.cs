@@ -22,5 +22,12 @@ public class CarRepository : Repository<Car>, ICarRepository
             .AsNoTracking()
             .FirstOrDefault(c => c.Id == id);
     }
+
+    public IEnumerable<Car> GetCarByClientId(int clientId)
+    {
+        return _context.Cars
+            .Where(c => c.ClientId == clientId)
+            .ToList();
+    }
     
 }

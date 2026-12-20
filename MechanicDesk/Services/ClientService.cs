@@ -1,6 +1,8 @@
 ﻿using MechanicDesk.DataBase;
+using MechanicDesk.DTOs.CarDTO;
 using MechanicDesk.DTOs.ClientDTO;
 using MechanicDesk.ExceptionHandling;
+using MechanicDesk.Mappers.CarMappers;
 using MechanicDesk.Mappers.ClientMappers;
 using MechanicDesk.Models;
 using MechanicDesk.Services.Interfaces;
@@ -29,6 +31,11 @@ public class ClientService : IClientServices
         return _unitOfWork.Clients.GetAllClientsFullInfos().ToGetClientDTOList();
         
     }
+    public IEnumerable<GetCarDTO> GetMyCar(int clientId)
+    {
+        var cars = _unitOfWork.Cars.GetCarByClientId(clientId);
+        return cars.ToCarDTOList();
+    }
     public GetClientDTO GetById(int id)
     {
         var getId = _unitOfWork.Clients.GetClientFullInformationById(id);
@@ -44,8 +51,7 @@ public class ClientService : IClientServices
     {
         var client = createClientDTO.ToClient();
 
-        if (!string.IsNullOrWhiteSpace(created.Name))
-        {
+        
             var userName = createClientDTO.UserName.ToLower();
 
             if (_appDbContext.Users.Any(u => u.UserName == userName))
@@ -56,7 +62,7 @@ public class ClientService : IClientServices
             user.PasswordHash = new PasswordHasher<User>().HashPassword(user, createClientDTO.Password);
 
             client.User = user;
-        }
+        
 
         _unitOfWork.Clients.Create(client);
         _unitOfWork.Commit();

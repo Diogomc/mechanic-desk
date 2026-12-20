@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261212200135_UserClientLink";
+    public override string LastMigrationId => "20261214020424_IncludeUserConfigOnContext";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -106,17 +106,22 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Role")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasMaxLength(20)
+                    .HasColumnType("nvarchar(20)");
 
                 b.Property<string>("UserName")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasMaxLength(20)
+                    .HasColumnType("nvarchar(20)");
 
                 b.HasKey("Id");
 
                 b.HasIndex("ClientId")
                     .IsUnique()
                     .HasFilter("[ClientId] IS NOT NULL");
+
+                b.HasIndex("UserName")
+                    .IsUnique();
 
                 b.ToTable("Users");
             });
@@ -230,7 +235,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             {
                 b.HasOne("MechanicDesk.Models.Client", "Client")
                     .WithOne("User")
-                    .HasForeignKey("MechanicDesk.Models.User", "ClientId");
+                    .HasForeignKey("MechanicDesk.Models.User", "ClientId")
+                    .OnDelete(DeleteBehavior.Restrict);
 
                 b.Navigation("Client");
             });
