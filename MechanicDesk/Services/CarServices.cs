@@ -25,6 +25,11 @@ public class CarServices : ICarServices
 
         return carId.ToCarDTO();
     }
+    public IEnumerable<GetCarDTO> GetMyCar(int clientId)
+    {
+        var cars = _unitOfWork.Cars.GetCarByClientId(clientId);
+        return cars.ToCarDTOList();
+    }
     public GetCarDTO CreateCar(CreateCarDTO createCarDTO)
     {
         var created = createCarDTO.ToCreateCar();

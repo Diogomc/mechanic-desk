@@ -30,6 +30,14 @@ public class WorkOrderService : IWorkOrderService
         return workOrder.ToWorkOrderDTO();
 
     }
+   public IEnumerable<GetWorkOrderDTO> GetMyWorkOrders(int clientId)
+    {
+        var workOrders = _unitOfWork.WorkOrders.GetWorkOrderByClientId(clientId);
+            
+        return workOrders.ToWorkOrderList();
+    }
+
+
     public GetWorkOrderDTO CreateWorkOrder(CreateWorkOrderDTO createWorkOrderDTO)
     {
         var workOrder = createWorkOrderDTO.ToWorkOrder();

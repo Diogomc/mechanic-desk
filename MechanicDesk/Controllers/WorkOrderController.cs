@@ -1,5 +1,5 @@
 ﻿using MechanicDesk.DTOs.WorkOrderDTO;
-using MechanicDesk.Mappers.WorkOrderMappers;
+using MechanicDesk.Extensions;
 using MechanicDesk.Models;
 using MechanicDesk.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
@@ -29,6 +29,15 @@ public class WorkOrderController : ControllerBase
     {
             var workOrder = _workOrderService.GetById(id);
             return Ok(workOrder);
+    }
+    [HttpGet("MyWorkOrders")]
+    [Authorize(Roles = Roles.Client)]
+    public ActionResult<IEnumerable<GetWorkOrderDTO>> GetWorkOrdersByClientId()
+    {
+        var clientId = User.GetClientId();
+        if (clientId is null) return Forbid();
+
+        return Ok(_workOrderService.GetMyWorkOrders(clientId.Value));
     }
 
     [HttpPost]

@@ -11,7 +11,12 @@ namespace MechanicDesk.Repository.WorkOrderRepository
             
         }
 
-        public WorkOrder GetWorkOrderFullInformationById(int id)
+        public IEnumerable<WorkOrder> GetWorkOrderByClientId(int clientId)
+        {
+            return _context.WorkOrders.Where(w => w.ClientId == clientId).ToList();
+        }
+
+        public WorkOrder? GetWorkOrderFullInformationById(int id)
         {
             return _context.WorkOrders
                  .Include(wo => wo.Client)

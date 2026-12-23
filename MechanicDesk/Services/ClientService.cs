@@ -31,11 +31,7 @@ public class ClientService : IClientServices
         return _unitOfWork.Clients.GetAllClientsFullInfos().ToGetClientDTOList();
         
     }
-    public IEnumerable<GetCarDTO> GetMyCar(int clientId)
-    {
-        var cars = _unitOfWork.Cars.GetCarByClientId(clientId);
-        return cars.ToCarDTOList();
-    }
+    
     public GetClientDTO GetById(int id)
     {
         var getId = _unitOfWork.Clients.GetClientFullInformationById(id);

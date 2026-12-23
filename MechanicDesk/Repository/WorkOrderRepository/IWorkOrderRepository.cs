@@ -4,5 +4,6 @@ namespace MechanicDesk.Repository.WorkOrderRepository;
 
 public interface IWorkOrderRepository : IRepository<WorkOrder>
 {
-    WorkOrder GetWorkOrderFullInformationById(int id);
+    WorkOrder? GetWorkOrderFullInformationById(int id);
+    IEnumerable<WorkOrder> GetWorkOrderByClientId(int clientId);
 }

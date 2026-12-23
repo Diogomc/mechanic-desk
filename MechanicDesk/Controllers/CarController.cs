@@ -1,5 +1,7 @@
 ﻿using MechanicDesk.DTOs.CarDTO;
+using MechanicDesk.Extensions;
 using MechanicDesk.Models;
+using MechanicDesk.Services;
 using MechanicDesk.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -22,6 +24,16 @@ public class CarController : ControllerBase
     public ActionResult<IEnumerable<GetCarDTO>> GetAllCars()
     {
         return Ok(_carServices.GetAllCars());
+    }
+
+    [HttpGet("myCars")]
+    [Authorize(Roles = Roles.Client)]
+    public ActionResult<IEnumerable<GetCarDTO>> GetMyCars()
+    {
+        var clientId = User.GetClientId();
+        if (clientId is null) return Forbid();
+
+        return Ok(_carServices.GetMyCar(clientId.Value));
     }
 
     [HttpGet("{id:int}", Name = "GetCarById")]
