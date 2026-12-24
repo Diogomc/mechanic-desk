@@ -1,5 +1,7 @@
 ﻿using MechanicDesk.DTOs.WorkOrderDTO;
+using MechanicDesk.DTOs.WorkOrderDTO.WorkOrderDTOAgg.WorkOrderPartsDTO;
 using MechanicDesk.Mappers.WorkOrderMappers;
+using MechanicDesk.Mappers.WorkOrderPartsMappers;
 using MechanicDesk.Models;
 using MechanicDesk.Models.WorkOrderAgg;
 using MechanicDesk.Services.Interfaces;
@@ -23,7 +25,7 @@ public class WorkOrderService : IWorkOrderService
     public GetWorkOrderDTO GetById(int id)
     {
 
-        var workOrder = _unitOfWork.WorkOrders.GetById(wo => wo.Id == id);
+        var workOrder = _unitOfWork.WorkOrders.GetWorkOrderFullInformationById(id);
 
         if (workOrder is null) throw new KeyNotFoundException("Work order not found");
 
@@ -91,5 +93,21 @@ public class WorkOrderService : IWorkOrderService
 
         return workOrder;
 
+    }
+
+    public GetWorkOrderPartsDTO AddParts(CreateWorkOrderPartsDTO createWorkOrderPartsDTO)
+    {
+        var addPart = createWorkOrderPartsDTO.ToWorkOrderParts();
+
+        var workOrder = _unitOfWork.WorkOrders.GetById(wo => wo.Id == createWorkOrderPartsDTO.WorkOrderId);
+        if (workOrder is null) throw new KeyNotFoundException($"work order is not found");
+
+        addPart.WorkOrderId = workOrder.Id;
+        _unitOfWork.WorkOrderParts.Create(addPart);
+
+        _unitOfWork.Commit();
+        var dto = addPart.ToGetWorkOrderParts();
+
+        return dto;
     }
 }

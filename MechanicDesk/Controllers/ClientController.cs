@@ -28,14 +28,8 @@ public class ClientController : ControllerBase
     [Authorize(Roles = $"{Roles.Manager}, {Roles.Mechanic}")]
     public ActionResult<GetClientDTO> GetById(int id)
     {
-        try {
             var client = _clientServices.GetById(id);
-            return Ok(client);
-        }
-        catch (KeyNotFoundException)
-        {
-            return NotFound($"Client by id: {id} is not found");
-        }
+            return Ok(client);  
     }
     [HttpPost]
     [Authorize(Roles = $"{Roles.Manager}, {Roles.Mechanic}")]

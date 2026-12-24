@@ -1,6 +1,8 @@
 ﻿using MechanicDesk.DTOs.WorkOrderDTO;
+using MechanicDesk.DTOs.WorkOrderDTO.WorkOrderDTOAgg;
+using MechanicDesk.DTOs.WorkOrderDTO.WorkOrderDTOAgg.WorkOrderPartsDTO;
+using MechanicDesk.DTOs.WorkOrderDTO.WorkOrderDTOAgg.WorkOrderServiceDTO;
 using MechanicDesk.Models.WorkOrderAgg;
-using Microsoft.Data.SqlClient;
 
 namespace MechanicDesk.Mappers.WorkOrderMappers;
 
@@ -31,8 +33,10 @@ public static class GetWorkOrderMappingExtensions
             IsFinished = workOrder.IsFinished,
             ClientId = workOrder.ClientId,
             CarId = workOrder.CarId,
-            WorkOrderParts = workOrder.WorkOrderParts,
-            WorkOrderServices = workOrder.WorkOrderServices,
+            WorkOrderParts = workOrder.WorkOrderParts
+            .Select(wp => new GetWorkOrderPartsDTO { Id = wp.Id, PartName = wp.PartName, Price = wp.Price }).ToList(),
+            WorkOrderServices = workOrder.WorkOrderServices
+            .Select(ws => new GetWorkOrderServiceDTO { Id = ws.Id, ServiceName = ws.ServiceName, Price = ws.Price }).ToList()
         };
     }
 

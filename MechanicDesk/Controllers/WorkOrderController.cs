@@ -1,4 +1,5 @@
 ﻿using MechanicDesk.DTOs.WorkOrderDTO;
+using MechanicDesk.DTOs.WorkOrderDTO.WorkOrderDTOAgg.WorkOrderPartsDTO;
 using MechanicDesk.Extensions;
 using MechanicDesk.Models;
 using MechanicDesk.Services.Interfaces;
@@ -38,6 +39,14 @@ public class WorkOrderController : ControllerBase
         if (clientId is null) return Forbid();
 
         return Ok(_workOrderService.GetMyWorkOrders(clientId.Value));
+    }
+
+    [HttpPost("Parts")]
+    [Authorize(Roles = $"{Roles.Manager}, {Roles.Mechanic}")]
+    public ActionResult<GetWorkOrderPartsDTO> AddParts(CreateWorkOrderPartsDTO createWorkOrderPartsDTO)
+    {
+        var create = _workOrderService.AddParts(createWorkOrderPartsDTO);
+        return CreatedAtAction(nameof(GetById), new { id = create.Id }, create);
     }
 
     [HttpPost]

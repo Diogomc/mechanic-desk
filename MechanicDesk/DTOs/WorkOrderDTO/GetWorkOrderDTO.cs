@@ -1,4 +1,6 @@
-﻿using MechanicDesk.Models.WorkOrderAgg;
+﻿using MechanicDesk.DTOs.WorkOrderDTO.WorkOrderDTOAgg.WorkOrderPartsDTO;
+using MechanicDesk.DTOs.WorkOrderDTO.WorkOrderDTOAgg.WorkOrderServiceDTO;
+using MechanicDesk.Models.WorkOrderAgg;
 
 namespace MechanicDesk.DTOs.WorkOrderDTO;
 
@@ -13,6 +15,6 @@ public class GetWorkOrderDTO
     public int ClientId { get; set; }
     public int CarId { get; set; }
 
-    public List<WorkOrderService> WorkOrderServices { get; set; } = new();
-    public List<WorkOrderParts> WorkOrderParts { get; set; } = new();
+    public List<GetWorkOrderServiceDTO> WorkOrderServices { get; set; } = new();
+    public List<GetWorkOrderPartsDTO> WorkOrderParts { get; set; } = new();
 }

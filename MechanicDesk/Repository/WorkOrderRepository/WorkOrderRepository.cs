@@ -21,6 +21,8 @@ namespace MechanicDesk.Repository.WorkOrderRepository
             return _context.WorkOrders
                  .Include(wo => wo.Client)
                 .Include(wo => wo.Car)
+                .Include(wo => wo.WorkOrderServices)
+                .Include(wo => wo.WorkOrderParts)
                 .AsNoTracking()
                 .FirstOrDefault(wo => wo.Id == id);
         }
